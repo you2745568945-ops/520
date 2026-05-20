@@ -1,0 +1,9 @@
+node_modules/
+.claude/
+相册/
+compress-photos.js
+package.json
+package-lock.json
+scripts/
+
+.vercel

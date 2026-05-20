@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>520 · 给我的宝贝</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 密码锁 -->
+  <div id="passwordGate">
+    <div class="password-box">
+      <div class="password-heart">💌</div>
+      <h2>这是只属于你的秘密</h2>
+      <p>输入我们的纪念日密码</p>
+      <div class="password-input-wrap">
+        <input type="password" id="passwordInput" placeholder="密码" maxlength="20" autofocus>
+      </div>
+      <button id="passwordBtn" onclick="checkPassword()">打开我的心 ❤️</button>
+      <p id="passwordError" class="password-error"></p>
+    </div>
+  </div>
+
+  <!-- 背景漂浮的心 -->
+  <div id="hearts-container"></div>
+
+  <!-- 首页大屏 -->
+  <section id="hero">
+    <div class="hero-content">
+      <h1 class="fade-in-up">❤️ 520 ❤️</h1>
+      <p class="subtitle fade-in-up delay-1">遇见你，是我这辈子最幸运的事</p>
+      <p class="date-text fade-in-up delay-2">2026.05.20</p>
+      <button class="cta-btn fade-in-up delay-3" onclick="scrollToSection('letter')">
+        点击打开我的心 💌
+      </button>
+    </div>
+    <div class="scroll-hint">向下滑动</div>
+  </section>
+
+  <!-- 情书区域 -->
+  <section id="letter">
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-top"></div>
+        <div class="envelope-body">
+          <span class="envelope-heart">💌</span>
+          <p>点我打开</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-content" id="letterContent" style="display:none;">
+      <div class="paper">
+        <h2>嘿：</h2>
+        <div class="letter-body">
+          <p>今天是520，总觉得该写点什么给你。</p>
+          <p>其实平时也不太会说这些话，但今天想让你知道——</p>
+          <p>和你在一起之后，日子变得踏实了很多。不用刻意找话题，不用想太多，待着就觉得很舒服。你笑起来的样子很好看，生气的时候也很好看，虽然你肯定不承认。</p>
+          <p>谢谢你陪着我。以后也请多多指教。</p>
+          <p class="highlight">520 ❤️</p>
+          <p class="signature">—— 我</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 照片回忆 -->
+  <section id="gallery">
+    <h2 class="section-title">我们的回忆 ✨</h2>
+    <p class="section-sub">把我们的故事，拼成一颗心</p>
+    <div class="heart-gallery" id="heartGallery"></div>
+    <p class="gallery-hint">💡 相册里的每一张照片，都会自动拼成一颗心</p>
+  </section>
+
+  <!-- 在一起的计时器 -->
+  <section id="counter">
+    <h2 class="section-title">我们已经在一起</h2>
+    <div class="countdown">
+      <div class="count-item"><span id="days">0</span><label>天</label></div>
+      <div class="count-item"><span id="hours">0</span><label>小时</label></div>
+      <div class="count-item"><span id="minutes">0</span><label>分钟</label></div>
+      <div class="count-item"><span id="seconds">0</span><label>秒</label></div>
+    </div>
+    <p class="count-sub">从我们在一起的那天开始，每一秒都值得纪念</p>
+    <div class="date-picker-wrapper">
+      <label>设置纪念日：</label>
+      <input type="date" id="startDate" onchange="updateCounter()">
+    </div>
+  </section>
+
+  <!-- 爱的寄语 -->
+  <section id="messages">
+    <h2 class="section-title">想对你说的话 💕</h2>
+    <div class="message-cards">
+      <div class="msg-card" id="card0">
+        <div class="card-bg"></div>
+        <div class="card-overlay">
+          <span class="msg-icon">🌸</span>
+          <h3>你是我最美的遇见</h3>
+          <p>世界那么大，能遇见你是我的幸运</p>
+        </div>
+      </div>
+      <div class="msg-card" id="card1">
+        <div class="card-bg"></div>
+        <div class="card-overlay">
+          <span class="msg-icon">🌟</span>
+          <h3>你是最亮的那颗星</h3>
+          <p>在我心里，你永远闪闪发光</p>
+        </div>
+      </div>
+      <div class="msg-card" id="card2">
+        <div class="card-bg"></div>
+        <div class="card-overlay">
+          <span class="msg-icon">🎵</span>
+          <h3>你是最美的旋律</h3>
+          <p>有你的每一天，都是动听的音乐</p>
+        </div>
+      </div>
+      <div class="msg-card" id="card3">
+        <div class="card-bg"></div>
+        <div class="card-overlay">
+          <span class="msg-icon">🏠</span>
+          <h3>你是我的归宿</h3>
+          <p>有你的地方，就是家</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部告白 -->
+  <section id="ending">
+    <div class="ending-content">
+      <h2 class="glow-text">520 — 我爱你</h2>
+      <p>不只是今天，是余生的每一天。</p>
+      <div class="final-heart">💖</div>
+    </div>
+  </section>
+
+  <!-- 背景音乐控制 -->
+  <div class="music-control" id="musicControl" onclick="toggleMusic()">
+    <span id="musicIcon">🎵</span>
+  </div>
+
+  <script src="album-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
